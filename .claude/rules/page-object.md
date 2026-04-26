@@ -36,6 +36,15 @@ export class LoginPage extends BasePage {
 }
 ```
 
+## Imports
+
+- Always import Playwright types (`Locator`, `Page`, etc.) from `@playwright/test` — never from internal paths like `'playwright/types/test'`.
+
+## Type ownership
+
+- The `User` interface is defined in `login-page.ts` (it is the shape that `login(user: User)` consumes) and re-exported from `users.ts`. Do not duplicate the interface in test-data files.
+- Similarly, keep domain types in the `src/` layer and import them into `tests/` — not the other way around.
+
 ## Action methods
 
 - Action methods (those that `await` something) remain as regular `async` methods.

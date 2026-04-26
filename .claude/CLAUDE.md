@@ -88,10 +88,20 @@ Available fixtures: `loginPage`, `inventoryPage`, `cartPage`, `checkoutPage` (pl
 
 ### Test Data (`tests/test-data/`)
 
-- `users.ts` — `USERS` const (standard, lockedOut, problem, performanceGlitch) and `ERROR_MESSAGES` const
-- `products.ts` — `PRODUCTS` const, `SORT_OPTIONS`, `CHECKOUT_INFO`
+- `users.ts` — `USERS` const (standard, lockedOut, problem, performanceGlitch, invalid) and `ERROR_MESSAGES` const. The `User` interface lives in `login-page.ts` (single source of truth) and is re-exported from `users.ts` for convenience.
+- `products.ts` — `PRODUCTS` const (all 6 SauceDemo products), `SORT_OPTIONS`, `CHECKOUT_INFO`, `ALL_PRODUCT_NAMES_AZ`, `ALL_PRODUCT_PRICES_LOW_TO_HIGH`, `CHECKOUT_MESSAGES`
 
-Never hardcode credentials or product names inline in tests; always import from `@test-data/*`.
+Never hardcode credentials, product names, or expected UI strings inline in tests — always import from `@test-data/*`.
+
+Const entries use `satisfies` instead of `as` to get shape-checking without widening the type:
+
+```ts
+// ✅ Correct — shape-checked at definition, literal types preserved
+standard: { username: 'standard_user', password: 'secret_sauce' } satisfies User,
+
+// ❌ Wrong — suppresses type errors, treats incomplete objects as valid
+standard: { username: 'standard_user', password: 'secret_sauce' } as User,
+```
 
 ### API Tests
 
@@ -140,7 +150,7 @@ const inventoryPage = await test.step('login as standard user', async () => {
 
 ## Linting
 
-ESLint 9 flat config (`eslint.config.js`):
+ESLint 9 flat config (`eslint.config.cjs`):
 - `eslint-plugin-playwright` (`flat/recommended`) on `tests/**/*.spec.ts`
 - `@typescript-eslint` rules on all `.ts` files
 

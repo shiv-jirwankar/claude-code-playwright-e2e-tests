@@ -8,18 +8,23 @@ paths:
 ## Assertions
 
 - Use Playwright's web-first assertions (`expect(locator).toHaveText(...)`, `toContainText()`, `toHaveCount()`, etc.) directly on locator properties. Never call `textContent()` or `allTextContents()` to read text first.
+- Never hardcode expected UI strings inline — always use named constants from `@test-data/*` (e.g. `CHECKOUT_MESSAGES.orderConfirmation`, `ERROR_MESSAGES.lockedOutUser`).
 
 ## Accessing page object locators
 
+- Always go through the page object — never use raw `page.locator()` calls in a spec when the locator is already defined as a page object property.
 - Access locators as direct properties — no method call parentheses:
 
 ```ts
-// ✅ Correct — property access
-await expect(loginPage.errorMessage).toContainText('Epic sadface');
+// ✅ Correct — via page object property
+await expect(loginPage.errorMessage).toContainText(ERROR_MESSAGES.lockedOutUser);
 await expect(inventoryPage.productItems).toHaveCount(6);
 
+// ❌ Wrong — raw page.locator() bypasses the POM
+await expect(page.locator('[data-test="error"]')).toContainText('...');
+
 // ❌ Wrong — wrapper method call
-await expect(loginPage.errorMessage()).toContainText('Epic sadface');
+await expect(loginPage.errorMessage()).toContainText('...');
 ```
 
 - Call action methods normally (they are `async` methods, not properties):
@@ -68,4 +73,17 @@ const inventoryPage = await test.step('login as standard user', async () => {
 ## Test structure
 
 - Tests are atomic and independent — each test sets up its own state via `navigate()` or `loginAsStandardUser()`. No shared `beforeEach` state.
-- Never hardcode credentials or product names inline; always import from `@test-data/*`.
+- Never hardcode credentials, product names, or expected UI strings inline — always import from `@test-data/*`.
+- Only destructure fixture parameters you actually use in the test body. Remove unused ones (e.g. drop `page` if the test never references it directly).
+
+## Test data entries
+
+Use `satisfies` (not `as`) when typing entries in const objects so TypeScript validates the shape without suppressing errors:
+
+```ts
+// ✅ Correct
+invalid: { username: 'invalid_user', password: 'wrong_password' } satisfies User,
+
+// ❌ Wrong — as cast bypasses shape checking
+invalid: { username: 'invalid_user', password: 'wrong_password' } as User,
+```
