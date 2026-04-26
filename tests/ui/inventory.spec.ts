@@ -9,7 +9,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify 6 products are displayed', async () => {
-      await expect(inventoryPage.productItems).toHaveCount(6);
+      await expect(inventoryPage.productItems, 'inventory should display all 6 products').toHaveCount(6);
     });
   });
 
@@ -19,7 +19,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify page title is Products', async () => {
-      await expect(inventoryPage.title).toHaveText('Products');
+      await expect(inventoryPage.title, 'page title should display Products').toHaveText('Products');
     });
   });
 
@@ -33,7 +33,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify products are sorted in descending name order', async () => {
-      await expect(inventoryPage.productNames).toHaveText([...ALL_PRODUCT_NAMES_AZ].reverse());
+      await expect(inventoryPage.productNames, 'products should be sorted by name Z to A').toHaveText([...ALL_PRODUCT_NAMES_AZ].reverse());
     });
   });
 
@@ -47,7 +47,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify products are sorted in ascending price order', async () => {
-      await expect(inventoryPage.productPrices).toHaveText([...ALL_PRODUCT_PRICES_LOW_TO_HIGH]);
+      await expect(inventoryPage.productPrices, 'products should be sorted by price low to high').toHaveText([...ALL_PRODUCT_PRICES_LOW_TO_HIGH]);
     });
   });
 
@@ -61,7 +61,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify cart badge shows 1', async () => {
-      await expect(inventoryPage.cartBadge).toHaveText('1');
+      await expect(inventoryPage.cartBadge, 'cart badge should show 1 after adding one product').toHaveText('1');
     });
   });
 
@@ -76,7 +76,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify cart badge shows 2', async () => {
-      await expect(inventoryPage.cartBadge).toHaveText('2');
+      await expect(inventoryPage.cartBadge, 'cart badge should show 2 after adding two products').toHaveText('2');
     });
   });
 
@@ -94,7 +94,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify cart badge is hidden', async () => {
-      await expect(inventoryPage.cartBadge).toBeHidden();
+      await expect(inventoryPage.cartBadge, 'cart badge should be hidden after removing all products').toBeHidden();
     });
   });
 });

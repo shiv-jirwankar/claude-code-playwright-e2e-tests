@@ -10,7 +10,7 @@ test.describe('Shopping Cart', () => {
     });
 
     await test.step('verify cart is empty', async () => {
-      await expect(cartPage.cartItems).toHaveCount(0);
+      await expect(cartPage.cartItems, 'cart should contain no items when none were added').toHaveCount(0);
     });
   });
 
@@ -25,7 +25,7 @@ test.describe('Shopping Cart', () => {
     });
 
     await test.step('verify backpack is visible in cart', async () => {
-      await expect(cartPage.cartItemByName(PRODUCTS.backpack.name)).toBeVisible();
+      await expect(cartPage.cartItemByName(PRODUCTS.backpack.name), 'backpack should be visible in the cart').toBeVisible();
     });
   });
 
@@ -41,7 +41,7 @@ test.describe('Shopping Cart', () => {
     });
 
     await test.step('verify cart is empty', async () => {
-      await expect(cartPage.cartItems).toHaveCount(0);
+      await expect(cartPage.cartItems, 'cart should be empty after removing the only item').toHaveCount(0);
     });
   });
 
@@ -60,7 +60,7 @@ test.describe('Shopping Cart', () => {
     });
 
     await test.step('verify backpack is still in cart', async () => {
-      await expect(cartPage.cartItemByName(PRODUCTS.backpack.name)).toBeVisible();
+      await expect(cartPage.cartItemByName(PRODUCTS.backpack.name), 'backpack should still be in cart after navigating away and returning').toBeVisible();
     });
   });
 
@@ -76,7 +76,7 @@ test.describe('Shopping Cart', () => {
     });
 
     await test.step('verify redirect to checkout step one', async () => {
-      await expect(page).toHaveURL(/checkout-step-one\.html/);
+      await expect(page, 'should redirect to checkout step one after proceeding from cart').toHaveURL(/checkout-step-one\.html/);
     });
   });
 });

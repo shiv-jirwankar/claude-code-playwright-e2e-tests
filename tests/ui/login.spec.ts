@@ -8,9 +8,9 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify login form elements are visible', async () => {
-      await expect(loginPage.usernameInput).toBeVisible();
-      await expect(loginPage.passwordInput).toBeVisible();
-      await expect(loginPage.loginButton).toBeVisible();
+      await expect(loginPage.usernameInput, 'username input should be visible on page load').toBeVisible();
+      await expect(loginPage.passwordInput, 'password input should be visible on page load').toBeVisible();
+      await expect(loginPage.loginButton, 'login button should be visible on page load').toBeVisible();
     });
   });
 
@@ -27,7 +27,7 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify redirect to inventory page', async () => {
-      await expect(page).toHaveURL(/inventory\.html/);
+      await expect(page, 'should redirect to inventory page after successful login').toHaveURL(/inventory\.html/);
     });
   });
 
@@ -41,7 +41,7 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify locked out error message', async () => {
-      await expect(loginPage.errorMessage).toContainText(ERROR_MESSAGES.lockedOutUser);
+      await expect(loginPage.errorMessage, 'error message should contain locked out text').toContainText(ERROR_MESSAGES.lockedOutUser);
     });
   });
 
@@ -55,8 +55,8 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify missing username error message', async () => {
-      await expect(loginPage.errorMessage).toBeVisible();
-      await expect(loginPage.errorMessage).toContainText(ERROR_MESSAGES.missingUsername);
+      await expect(loginPage.errorMessage, 'error message should be visible when username is missing').toBeVisible();
+      await expect(loginPage.errorMessage, 'error message should indicate username is required').toContainText(ERROR_MESSAGES.missingUsername);
     });
   });
 
@@ -71,8 +71,8 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify missing password error message', async () => {
-      await expect(loginPage.errorMessage).toBeVisible();
-      await expect(loginPage.errorMessage).toContainText(ERROR_MESSAGES.missingPassword);
+      await expect(loginPage.errorMessage, 'error message should be visible when password is missing').toBeVisible();
+      await expect(loginPage.errorMessage, 'error message should indicate password is required').toContainText(ERROR_MESSAGES.missingPassword);
     });
   });
 
@@ -86,8 +86,8 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify invalid credentials error message', async () => {
-      await expect(loginPage.errorMessage).toBeVisible();
-      await expect(loginPage.errorMessage).toContainText(ERROR_MESSAGES.invalidCredentials);
+      await expect(loginPage.errorMessage, 'error message should be visible for invalid credentials').toBeVisible();
+      await expect(loginPage.errorMessage, 'error message should indicate credentials do not match').toContainText(ERROR_MESSAGES.invalidCredentials);
     });
   });
 
@@ -97,7 +97,7 @@ test.describe('Login Page', () => {
     await test.step('navigate to login page and trigger error', async () => {
       await loginPage.navigate();
       await loginPage.login(USERS.lockedOut);
-      await expect(loginPage.errorMessage).toBeVisible();
+      await expect(loginPage.errorMessage, 'error message should be visible before closing').toBeVisible();
     });
 
     await test.step('close the error message', async () => {
@@ -105,7 +105,7 @@ test.describe('Login Page', () => {
     });
 
     await test.step('verify error message is dismissed', async () => {
-      await expect(loginPage.errorMessage).toBeHidden();
+      await expect(loginPage.errorMessage, 'error message should be hidden after clicking close button').toBeHidden();
     });
   });
 });

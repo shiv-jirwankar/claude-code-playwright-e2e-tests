@@ -32,7 +32,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify order confirmation is displayed', async () => {
-      await expect(checkoutPage.orderConfirmation).toHaveText(CHECKOUT_MESSAGES.orderConfirmation);
+      await expect(checkoutPage.orderConfirmation, 'order confirmation message should be displayed after completing checkout').toHaveText(CHECKOUT_MESSAGES.orderConfirmation);
     });
   });
 
@@ -53,7 +53,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify first name required error', async () => {
-      await expect(checkoutPage.errorMessage).toContainText(CHECKOUT_MESSAGES.errorFirstNameRequired);
+      await expect(checkoutPage.errorMessage, 'error message should indicate first name is required when all fields are empty').toContainText(CHECKOUT_MESSAGES.errorFirstNameRequired);
     });
   });
 
@@ -75,7 +75,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify first name required error', async () => {
-      await expect(checkoutPage.errorMessage).toContainText(CHECKOUT_MESSAGES.errorFirstNameRequired);
+      await expect(checkoutPage.errorMessage, 'error message should indicate first name is required when omitted').toContainText(CHECKOUT_MESSAGES.errorFirstNameRequired);
     });
   });
 
@@ -101,7 +101,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify subtotal is displayed on overview', async () => {
-      await expect(checkoutPage.subtotalPrice).toContainText('$');
+      await expect(checkoutPage.subtotalPrice, 'subtotal price should be displayed on the overview page').toContainText('$');
     });
   });
 
@@ -122,7 +122,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify redirect back to cart', async () => {
-      await expect(page).toHaveURL(/cart\.html/);
+      await expect(page, 'should redirect back to cart page after cancelling from step one').toHaveURL(/cart\.html/);
     });
   });
 
@@ -149,7 +149,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify redirect back to inventory', async () => {
-      await expect(page).toHaveURL(/inventory\.html/);
+      await expect(page, 'should redirect back to inventory page after cancelling from overview').toHaveURL(/inventory\.html/);
     });
   });
 });
