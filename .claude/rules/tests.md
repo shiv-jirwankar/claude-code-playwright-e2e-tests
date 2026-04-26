@@ -10,6 +10,30 @@ paths:
 - Use Playwright's web-first assertions (`expect(locator).toHaveText(...)`, `toContainText()`, `toHaveCount()`, etc.) directly on locator properties. Never call `textContent()` or `allTextContents()` to read text first.
 - Never hardcode expected UI strings inline — always use named constants from `@test-data/*` (e.g. `CHECKOUT_MESSAGES.orderConfirmation`, `ERROR_MESSAGES.lockedOutUser`).
 
+### Assertion messages
+
+Every `expect()` call must include an assertion message as the second argument. The message appears in the HTML report and failure output, so it must describe what the UI *should* show from the user's perspective — not what the code is doing.
+
+**Format**: `'<subject> should <expected state or value>'`
+
+```ts
+// ✅ Correct — describes the expected UI state from the user's perspective
+await expect(loginPage.errorMessage, 'error message should be visible after failed login').toBeVisible();
+await expect(inventoryPage.cartBadge, 'cart badge should show 1 after adding one product').toHaveText('1');
+await expect(page, 'should redirect to inventory page after successful login').toHaveURL(/inventory\.html/);
+
+// ❌ Wrong — repeats the locator name, adds no context
+await expect(loginPage.errorMessage, 'loginPage.errorMessage').toBeVisible();
+
+// ❌ Wrong — describes the code, not the expected UI state
+await expect(loginPage.errorMessage, 'expect error message to contain text').toBeVisible();
+```
+
+Rules for writing messages:
+- Do not include the locator or variable name — it is already visible in the stack trace
+- Do not parrot the assertion type (`'expect X to be visible'`)
+- When two assertions share a step, give each a distinct message so failure output is unambiguous
+
 ## Accessing page object locators
 
 - Always go through the page object — never use raw `page.locator()` calls in a spec when the locator is already defined as a page object property.
