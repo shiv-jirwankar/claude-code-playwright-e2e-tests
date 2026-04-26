@@ -1,6 +1,6 @@
 import { test, expect } from '@utils/test-base';
 import { loginAsStandardUser } from '@utils/navigation-helper';
-import { CHECKOUT_INFO, PRODUCTS } from '@test-data/products';
+import { CHECKOUT_INFO, CHECKOUT_MESSAGES, PRODUCTS } from '@test-data/products';
 
 test.describe('Checkout Flow', () => {
   test('should complete checkout successfully with valid information', async ({
@@ -27,9 +27,12 @@ test.describe('Checkout Flow', () => {
       await checkoutPage.continueToOverview();
     });
 
-    await test.step('complete checkout and verify confirmation', async () => {
+    await test.step('complete checkout', async () => {
       await checkoutPage.completeCheckout();
-      await expect(checkoutPage.orderConfirmation).toHaveText('Thank you for your order!');
+    });
+
+    await test.step('verify order confirmation is displayed', async () => {
+      await expect(checkoutPage.orderConfirmation).toHaveText(CHECKOUT_MESSAGES.orderConfirmation);
     });
   });
 
@@ -50,7 +53,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify first name required error', async () => {
-      await expect(checkoutPage.errorMessage).toContainText('First Name is required');
+      await expect(checkoutPage.errorMessage).toContainText(CHECKOUT_MESSAGES.errorFirstNameRequired);
     });
   });
 
@@ -72,7 +75,7 @@ test.describe('Checkout Flow', () => {
     });
 
     await test.step('verify first name required error', async () => {
-      await expect(checkoutPage.errorMessage).toContainText('First Name is required');
+      await expect(checkoutPage.errorMessage).toContainText(CHECKOUT_MESSAGES.errorFirstNameRequired);
     });
   });
 

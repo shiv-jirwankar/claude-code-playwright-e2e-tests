@@ -2,15 +2,15 @@ import { test, expect } from '@utils/test-base';
 import { ERROR_MESSAGES, USERS } from '@test-data/users';
 
 test.describe('Login Page', () => {
-  test('should display login form on page load', async ({ loginPage, page }) => {
+  test('should display login form on page load', async ({ loginPage }) => {
     await test.step('navigate to login page', async () => {
       await loginPage.navigate();
     });
 
     await test.step('verify login form elements are visible', async () => {
-      await expect(page.locator('[data-test="username"]')).toBeVisible();
-      await expect(page.locator('[data-test="password"]')).toBeVisible();
-      await expect(page.locator('[data-test="login-button"]')).toBeVisible();
+      await expect(loginPage.usernameInput).toBeVisible();
+      await expect(loginPage.passwordInput).toBeVisible();
+      await expect(loginPage.loginButton).toBeVisible();
     });
   });
 
@@ -82,7 +82,7 @@ test.describe('Login Page', () => {
     });
 
     await test.step('login with invalid credentials', async () => {
-      await loginPage.login({ username: 'invalid_user', password: 'wrong_password' });
+      await loginPage.login(USERS.invalid);
     });
 
     await test.step('verify invalid credentials error message', async () => {
@@ -93,7 +93,6 @@ test.describe('Login Page', () => {
 
   test('should clear error message when error close button is clicked', async ({
     loginPage,
-    page,
   }) => {
     await test.step('navigate to login page and trigger error', async () => {
       await loginPage.navigate();
@@ -102,7 +101,7 @@ test.describe('Login Page', () => {
     });
 
     await test.step('close the error message', async () => {
-      await page.locator('.error-button').click();
+      await loginPage.errorCloseButton.click();
     });
 
     await test.step('verify error message is dismissed', async () => {

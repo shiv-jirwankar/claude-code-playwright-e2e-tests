@@ -1,6 +1,6 @@
 import { test, expect } from '@utils/test-base';
 import { loginAsStandardUser } from '@utils/navigation-helper';
-import { PRODUCTS, SORT_OPTIONS } from '@test-data/products';
+import { ALL_PRODUCT_NAMES_AZ, ALL_PRODUCT_PRICES_LOW_TO_HIGH, PRODUCTS, SORT_OPTIONS } from '@test-data/products';
 
 test.describe('Inventory Page', () => {
   test('should display all 6 products after login', async ({ page }) => {
@@ -33,14 +33,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify products are sorted in descending name order', async () => {
-      await expect(inventoryPage.productNames).toHaveText([
-        'Test.allTheThings() T-Shirt (Red)',
-        'Sauce Labs Onesie',
-        'Sauce Labs Fleece Jacket',
-        'Sauce Labs Bolt T-Shirt',
-        'Sauce Labs Bike Light',
-        'Sauce Labs Backpack',
-      ]);
+      await expect(inventoryPage.productNames).toHaveText([...ALL_PRODUCT_NAMES_AZ].reverse());
     });
   });
 
@@ -54,14 +47,7 @@ test.describe('Inventory Page', () => {
     });
 
     await test.step('verify products are sorted in ascending price order', async () => {
-      await expect(inventoryPage.productPrices).toHaveText([
-        '$7.99',
-        '$9.99',
-        '$15.99',
-        '$15.99',
-        '$29.99',
-        '$49.99',
-      ]);
+      await expect(inventoryPage.productPrices).toHaveText([...ALL_PRODUCT_PRICES_LOW_TO_HIGH]);
     });
   });
 

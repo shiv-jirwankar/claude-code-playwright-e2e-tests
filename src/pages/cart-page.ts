@@ -1,4 +1,4 @@
-import { Locator } from 'playwright/types/test';
+import { Locator } from '@playwright/test';
 import { BasePage } from './base-page';
 import { ROUTES } from '@helpers/url-helper';
 

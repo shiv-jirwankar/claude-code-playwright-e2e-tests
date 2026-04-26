@@ -1,25 +1,28 @@
-export interface User {
-  username: string;
-  password: string;
-}
+import type { User } from '@pages/login-page';
+
+export type { User };
 
 export const USERS = {
   standard: {
     username: 'standard_user',
     password: 'secret_sauce',
-  } as User,
+  } satisfies User,
   lockedOut: {
     username: 'locked_out_user',
     password: 'secret_sauce',
-  } as User,
+  } satisfies User,
   problem: {
     username: 'problem_user',
     password: 'secret_sauce',
-  } as User,
+  } satisfies User,
   performanceGlitch: {
     username: 'performance_glitch_user',
     password: 'secret_sauce',
-  } as User,
+  } satisfies User,
+  invalid: {
+    username: 'invalid_user',
+    password: 'wrong_password',
+  } satisfies User,
 } as const;
 
 export const ERROR_MESSAGES = {

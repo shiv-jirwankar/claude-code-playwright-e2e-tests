@@ -11,6 +11,7 @@ export class LoginPage extends BasePage {
   readonly passwordInput = this.page.locator('[data-test="password"]');
   readonly loginButton = this.page.locator('[data-test="login-button"]');
   readonly errorMessage = this.page.locator('[data-test="error"]');
+  readonly errorCloseButton = this.page.locator('[data-test="error-button"]');
 
   async navigate(): Promise<void> {
     await this.page.goto(ROUTES.login);

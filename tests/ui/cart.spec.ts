@@ -5,7 +5,7 @@ import { PRODUCTS } from '@test-data/products';
 test.describe('Shopping Cart', () => {
   test('should show empty cart when no items added', async ({ page, cartPage }) => {
     await test.step('login and navigate to cart', async () => {
-      await loginAsStandardUser(page);
+      await loginAsStandardUser(page); // login only; navigate directly to cart
       await cartPage.navigate();
     });
 
